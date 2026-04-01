@@ -11,8 +11,19 @@ export default {
             entry: null,
             batch: [],
             currentRequestTab: 'payload',
-            currentResponseTab: 'response'
+            currentResponseTab: 'response',
+            payloadExpanded: true,
+            responseExpanded: true
         };
+    },
+
+    methods: {
+        togglePayload() {
+            this.payloadExpanded = !this.payloadExpanded;
+        },
+        toggleResponse() {
+            this.responseExpanded = !this.responseExpanded;
+        }
     }
 }
 </script>
@@ -98,8 +109,23 @@ export default {
                             >Headers</a
                         >
                     </li>
+                    <li class="nav-item ml-auto">
+                        <a
+                            class="nav-link"
+                            href="#"
+                            v-on:click.prevent="togglePayload"
+                            title="Toggle Payload"
+                        >
+                            <svg v-if="payloadExpanded" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" style="width: 16px; height: 16px; display: inline-block; vertical-align: middle;">
+                                <path fill="currentColor" fill-rule="evenodd" d="M4 10a.75.75 0 01.75-.75h10.5a.75.75 0 010 1.5H4.75A.75.75 0 014 10z" clip-rule="evenodd" />
+                            </svg>
+                            <svg v-else xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" style="width: 16px; height: 16px; display: inline-block; vertical-align: middle;">
+                                <path fill="currentColor" fill-rule="evenodd" d="M10 4a.75.75 0 01.75.75v4.5h4.5a.75.75 0 010 1.5h-4.5v4.5a.75.75 0 01-1.5 0v-4.5h-4.5a.75.75 0 010-1.5h4.5v-4.5A.75.75 0 0110 4z" clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                    </li>
                 </ul>
-                <div class="code-bg p-4 mb-0 text-white">
+                <div v-show="payloadExpanded" class="code-bg p-4 mb-0 text-white collapse-content">
                     <copy-clipboard :data="slotProps.entry.content[currentRequestTab]">
                         <vue-json-pretty :data="slotProps.entry.content[currentRequestTab]"></vue-json-pretty>
                     </copy-clipboard>
@@ -138,8 +164,23 @@ export default {
                             >Session</a
                         >
                     </li>
+                    <li class="nav-item ml-auto">
+                        <a
+                            class="nav-link"
+                            href="#"
+                            v-on:click.prevent="toggleResponse"
+                            title="Toggle Response"
+                        >
+                            <svg v-if="responseExpanded" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" style="width: 16px; height: 16px; display: inline-block; vertical-align: middle;">
+                                <path fill="currentColor" fill-rule="evenodd" d="M4 10a.75.75 0 01.75-.75h10.5a.75.75 0 010 1.5H4.75A.75.75 0 014 10z" clip-rule="evenodd" />
+                            </svg>
+                            <svg v-else xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" style="width: 16px; height: 16px; display: inline-block; vertical-align: middle;">
+                                <path fill="currentColor" fill-rule="evenodd" d="M10 4a.75.75 0 01.75.75v4.5h4.5a.75.75 0 010 1.5h-4.5v4.5a.75.75 0 01-1.5 0v-4.5h-4.5a.75.75 0 010-1.5h4.5v-4.5A.75.75 0 0110 4z" clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                    </li>
                 </ul>
-                <div class="code-bg p-4 mb-0 text-white">
+                <div v-show="responseExpanded" class="code-bg p-4 mb-0 text-white collapse-content">
                     <copy-clipboard :data="slotProps.entry.content[currentResponseTab]">
                         <vue-json-pretty :data="slotProps.entry.content[currentResponseTab]"></vue-json-pretty>
                     </copy-clipboard>
@@ -151,3 +192,18 @@ export default {
         </div>
     </preview-screen>
 </template>
+
+<style scoped>
+.collapse-content {
+    transition: all 0.3s ease-in-out;
+}
+
+.nav-link svg {
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.nav-link:hover svg {
+    opacity: 1;
+}
+</style>
